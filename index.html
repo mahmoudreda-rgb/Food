@@ -33,8 +33,23 @@
 
             <a href="#order" class="order-btn">Order Now</a>
 
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart (<span id="cart-count">0</span>)
+            </button>
+
         </nav>
     </header>
+
+    <div class="cart-container" id="cart-container">
+            <h2>My Shopping Cart</h2>
+
+            <div id="cart-items"></div>
+
+            <h3>Total: EGP <span id="cart-total">0</span></h3>
+
+            <button id="close-cart">Close</button>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -77,10 +92,19 @@
             <p>Discover our delicious selection of freshly prepared meals.</p>
         </div>
 
+        <div class="search-box">
+            <input
+               type="text"
+                id="food-search"
+                  placeholder="Search for your favorite food..."
+                    >
+             <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
         <div class="food-container">
 
             <!-- Food 1 -->
-            <div class="food-card">
+            <div class="food-card" data-name="Classic Burger" data-price="250">
                 <img src="images/burger.jpg" alt="Classic Burger">
 
                 <div class="food-info">
@@ -95,7 +119,7 @@
             </div>
 
             <!-- Food 2 -->
-            <div class="food-card">
+            <div class="food-card" data-name="Italian Pizza" data-price="350">
                 <img src="images/pizza.jpg" alt="Italian Pizza">
 
                 <div class="food-info">
@@ -110,7 +134,7 @@
             </div>
 
             <!-- Food 3 -->
-            <div class="food-card">
+            <div class="food-card" data-name="Creamy Pasta" data-price="280">
                 <img src="images/pasta.jpg" alt="Creamy Pasta">
 
                 <div class="food-info">
@@ -125,7 +149,7 @@
             </div>
 
             <!-- Food 4 -->
-            <div class="food-card">
+            <div class="food-card" data-name="Chicken Sandwich" data-price="180">
                 <img src="images/chicken-sandwich.jpg"
                      alt="Chicken Sandwich">
 
@@ -140,7 +164,7 @@
                 </div>
             </div>
 
-            <div class="food-card">
+            <div class="food-card" data-name="Cheesecake" data-price="245">
                 <img src="images/cheesecake.jpg"
                      alt="Cheese cake">
 
@@ -155,7 +179,7 @@
                 </div>
             </div>
 
-        <div class="food-card">
+        <div class="food-card" data-name="Puncake" data-price="150">
                 <img src="images/puncake.jpg"
                      alt="Puncake">
 
@@ -184,10 +208,19 @@
         <p>Enjoy delicious meals at amazing prices!</p>
     </div>
 
+    <div class="search-box">
+    <input
+        type="text"
+        id="offer-search"
+        placeholder="Search for offers..."
+    >
+    <i class="fa-solid fa-magnifying-glass"></i>
+</div>
+
     <div class="offers-container">
 
         <!-- Offer 1 -->
-        <div class="offer-card">
+        <div class="offer-card" data-name="Big Burger Deal">
             <div class="offer-content">
                 <span class="discount">30% OFF</span>
                 <h3>Big Burger Deal</h3>
@@ -201,7 +234,7 @@
         </div>
 
         <!-- Offer 2 -->
-        <div class="offer-card second-offer">
+        <div class="offer-card second-offer" data-name="Italian Pizza Deal">
             <div class="offer-content">
                 <span class="discount">20% OFF</span>
                 <h3>Italian Pizza Deal</h3>
@@ -214,7 +247,7 @@
             </div>
         </div>
 
-        <div class="offer-card second-offer">
+        <div class="offer-card second-offer" data-name="Cheesecake Deal">
             <div class="offer-content">
                 <span class="discount">10% OFF</span>
                 <h3>Cheesecake Deal</h3>
@@ -227,7 +260,7 @@
             </div>
         </div>
 
-        <div class="offer-card">
+        <div class="offer-card" data-name="Pancake Deal">
             <div class="offer-content">
                 <span class="discount">5% OFF</span>
                 <h3>Pancake Deal</h3>
@@ -354,20 +387,23 @@
             </div>
 
             <div class="input-group">
-                <label for="food-choice">Choose Your Food</label>
+                <label for="meal-choice">Choose Your Food</label>
 
-                <select id="food-choice" required>
+                <select id="meal-choice" required>
                     <option value="">Select a meal</option>
-                    <option>Classic Burger</option>
-                    <option>Italian Pizza</option>
-                    <option>Creamy Pasta</option>
-                    <option>Chicken Sandwich</option>
+                    <option value="Classic Burger">Classic Burger</option>
+                    <option value="Italian Pizza">Italian Pizza</option>
+                    <option value="Creamy Pasta">Creamy Pasta</option>
+                    <option value="Chicken Sandwich">Chicken Sandwich</option>
                 </select>
-
-                 <select id="food-choice" required>
+            </div>
+            <div class="input-group">
+                <label for="dessert-choice">Choose Your Dessert</label>
+                 <select id="dessert-choice">
                     <option value="">Select a dessert</option>
-                    <option>Cheesecake</option>
-                    <option>Puncake</option>
+                    <option value="">No dessert</option>
+                    <option value="Cheesecake">Cheesecake</option>
+                    <option value="Puncake">Puncake</option>
                 </select>
             </div>
 
@@ -389,7 +425,16 @@
             </button>
 
         </form>
+            <div class="order-summary" id="order-summary">
+                <h2>Order Summary</h2>
 
+                <div id="summary-details"></div>
+
+                        <h3>
+                    Total: EGP <span id="summary-total">0</span>
+                        </h3>
+                 </div>
+            </div>
     </div>
 
 </section>
@@ -487,7 +532,21 @@
     </div>
 
 </footer>
+    <div class="details-popup" id="details-popup">
 
+    <div class="details-content">
+
+        <button id="close-details">&times;</button>
+        <img id="details-image" src="" alt="Food">
+        <h2 id="details-name"></h2>
+        <p id="details-description"></p>
+        <h3 id="details-price"></h3>
+    
+    </div>
+
+</div>
+
+<script src="mah.js"></script>
 
 </body>
 </html>
