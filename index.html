@@ -9,6 +9,7 @@
     <title>Foodie | Taste the Difference</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -17,7 +18,10 @@
     <header class="header">
         <nav class="navbar">
 
-            <a href="#" class="logo">Foodie<span>.</span></a>
+            <a href="#" class="logo">
+    <span>F</span><span>o</span><span>r</span><span>k</span><span>i</span>
+    <i class="fa-solid fa-utensils"></i>
+    </a>
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -37,7 +41,7 @@
 
         <div class="hero-content">
 
-            <p class="subtitle">WELCOME TO FOODIE</p>
+            <p class="subtitle">WELCOME TO Forki</p>
 
             <h1>
                 Delicious Food,
@@ -136,6 +140,36 @@
                 </div>
             </div>
 
+            <div class="food-card">
+                <img src="images/cheesecake.jpg"
+                     alt="Cheese cake">
+
+                <div class="food-info">
+                    <h3>Cheesecake</h3>
+                    <p>Delicious cheese cake with a crispy crust.</p>
+
+                    <div class="food-bottom">
+                        <h4>EGP 245</h4>
+                        <button>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+        <div class="food-card">
+                <img src="images/puncake.jpg"
+                     alt="Puncake">
+
+                <div class="food-info">
+                    <h3>Puncake</h3>
+                    <p>a flat, round cake made from a starch-based batter</p>
+
+                    <div class="food-bottom">
+                        <h4>EGP 150</h4>
+                        <button>Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
     </section>
@@ -180,8 +214,33 @@
             </div>
         </div>
 
-    </div>
+        <div class="offer-card second-offer">
+            <div class="offer-content">
+                <span class="discount">10% OFF</span>
+                <h3>Cheesecake Deal</h3>
+                <p>Enjoy your favorite cheesecake with a discount!</p>
+                <a href="#order" class="offer-btn">Order Now</a>
+            </div>
 
+            <div class="offer-image">
+                <img src="images/cheesecake.jpg" alt="Cheesecake offer">
+            </div>
+        </div>
+
+        <div class="offer-card">
+            <div class="offer-content">
+                <span class="discount">5% OFF</span>
+                <h3>Pancake Deal</h3>
+                <p>Enjoy our delicious puncake with a special discount.</p>
+                <a href="#order" class="offer-btn">Order Now</a>
+            </div>
+
+            <div class="offer-image">
+                <img src="images/puncake.jpg" alt="Puncake offer">
+            </div>
+        </div>
+
+    </div>
 </section>
 
 <!-- CUSTOMER REVIEWS SECTION -->
@@ -304,6 +363,12 @@
                     <option>Creamy Pasta</option>
                     <option>Chicken Sandwich</option>
                 </select>
+
+                 <select id="food-choice" required>
+                    <option value="">Select a dessert</option>
+                    <option>Cheesecake</option>
+                    <option>Puncake</option>
+                </select>
             </div>
 
             <div class="input-group">
@@ -346,7 +411,7 @@
 
             <div class="contact-item">
                 <h3>📍 Our Location</h3>
-                <p>Cairo, Egypt</p>
+                <p>Giza, Egypt</p>
             </div>
 
             <div class="contact-item">
@@ -356,12 +421,12 @@
 
             <div class="contact-item">
                 <h3>✉️ Email Address</h3>
-                <p>info@foodie.com</p>
+                <p>info@forki.com</p>
             </div>
 
             <div class="contact-item">
                 <h3>🕒 Working Hours</h3>
-                <p>Every day: 10 AM - 12 AM</p>
+                <p>Every day: 10 AM - 11 PM</p>
             </div>
 
         </div>
@@ -397,14 +462,13 @@
     <div class="footer-content">
 
         <div class="footer-logo">
-            <h2>Foodie<span>.</span></h2>
+            <h2>Forki <i class="fa-solid fa-utensils"></i></h2>
             <p>Delicious food, unforgettable moments.</p>
         </div>
 
         <div class="footer-links">
             <h3>Quick Links</h3>
             <a href="#home">Home</a>
-            <a href="#about">About</a>
             <a href="#menu">Menu</a>
             <a href="#contact">Contact</a>
         </div>
@@ -419,7 +483,7 @@
     </div>
 
     <div class="footer-bottom">
-        <p>© 2026 Foodie. All Rights Reserved.</p>
+        <p>© 2026 Forki. All Rights Reserved.</p>
     </div>
 
 </footer>

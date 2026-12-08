@@ -19,9 +19,24 @@ body {
 .header {
     width: 100%;
     padding: 22px 8%;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
+}
+.logo {
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: bold;
 }
 
+.logo span:nth-child(1) { color: #e67e22; }
+.logo span:nth-child(2) { color: #27ae60; }
+.logo span:nth-child(3) { color: #e74c3c; }
+.logo span:nth-child(4) { color: #f1c40f; }
+.logo span:nth-child(5) { color: #3498db; }
+
+.logo i {
+    color: #e67e22;
+    margin-left: 5px;
+}
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -41,20 +56,24 @@ body {
 
 .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 10px;
     list-style: none;
 }
 
-.nav-links a {
+.nav-links li a {
     text-decoration: none;
-    color: #444;
-    font-size: 15px;
-    transition: 0.3s;
+    color: #333;
+    padding: 12px 20px;
+    border-radius:25px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+.nav-links li a:hover {
+    background-color: #e67e22;
+    color: white;
+    transform: translateY(-3px);
 }
 
-.nav-links a:hover {
-    color: #f06428;
-}
 
 .order-btn,
 .primary-btn {
@@ -142,7 +161,7 @@ body {
 
 .menu {
     padding: 90px 8%;
-    background-color: #fffaf5;
+    background-color: #ddf3fa;
 }
 
 .section-heading {
@@ -482,7 +501,7 @@ body {
 
 .ordering {
     padding: 90px 8%;
-    background-color: #fffaf5;
+    background-color: #DDF3FA;
 }
 
 .order-container {
